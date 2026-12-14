@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 klogging = "0.11.8"
 kotlinx-io = "0.9.3"
 maven-publish = "0.37.0"

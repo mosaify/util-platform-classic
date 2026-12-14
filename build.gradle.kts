@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnLockMismatchReport
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootEnvSpec
@@ -25,14 +24,13 @@ kotlin {
 
     js {
         browser {
-            @OptIn(ExperimentalJsTestDsl::class)
-            test {
-                chromium()
+            testTask {
+                useKarma {
+                    useChromeHeadless()
+                }
             }
         }
-        nodejs {
-            useEsModules()
-        }
+        nodejs()
     }
 
     jvm {}
